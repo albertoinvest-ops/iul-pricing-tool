@@ -147,7 +147,14 @@ export default async (request, context) => {
 
   if (request.method === "OPTIONS") return new Response(null, { headers: CORS });
 
-  // ── Setup page ──────────────────────────────────────────────
+  // ── Emergency reset — wipes all users and sessions so /setup works again ──
+  if (path === "/reset-setup" && request.method === "GET") {
+    const keys = await db.list();
+    await Promise.all(keys.blobs.map(k => db.delete(k.key)));
+    return new Response("<p style='font-family:sans-serif;padding:40px'>✓ All data cleared. <a href='/setup'>Go to setup</a> to create your admin account.</p>", { headers: {"Content-Type":"text/html"} });
+  }
+
+  // ── First-time setup ────────────────────────────────────────
   if (path === "/setup" && request.method === "GET") {
     const existing = await db.list({ prefix: "user:" });
     if (existing.blobs.length > 0)
