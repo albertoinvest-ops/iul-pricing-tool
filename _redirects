@@ -1,0 +1,5 @@
+/api/*    /.netlify/functions/api/:splat    200
+/auth/*   /.netlify/functions/api/:splat    200
+/admin/*  /.netlify/functions/api/:splat    200
+/setup    /.netlify/functions/api/setup     200
+/*        /index.html                       200
